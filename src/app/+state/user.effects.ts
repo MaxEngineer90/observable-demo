@@ -51,7 +51,7 @@ export class UserEffects {
   deleteUser$ = createEffect(() =>
     this.actions$.pipe(
       ofType(UserActions.deleteUser),
-      mergeMap(({ id }) =>
+      concatMap(({ id }) =>
         this.userService.deleteUser(id).pipe(map(() => UserActions.deleteUserSuccess({ id }))),
       ),
     ),
