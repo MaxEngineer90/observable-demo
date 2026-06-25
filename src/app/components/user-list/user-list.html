@@ -1,0 +1,49 @@
+<div class="dashboard">
+  <header class="header">
+    <h1>User Management Dashboard</h1>
+    <p>Classic NgRx Store mit Facade Pattern & Control Flow Syntax</p>
+    <button class="btn btn-primary" (click)="addUser()">
+      <span class="icon">+</span> User hinzufügen
+    </button>
+  </header>
+
+
+  @if (loading$ | async) {
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>Daten werden vom Dummy HTTP-Service geladen...</p>
+    </div>
+  } @else {
+
+    <main class="user-grid">
+      @for (user of (users$ | async); track user.id) {
+        <article class="user-card" [class.admin]="user.role === 'Admin'">
+          <div class="user-avatar">
+            {{ user.name.charAt(0) }}
+          </div>
+
+          <div class="user-info">
+            <h3>{{ user.name }}</h3>
+            <p class="email">{{ user.email }}</p>
+            <span class="badge" [class.badge-admin]="user.role === 'Admin'">
+              {{ user.role }}
+            </span>
+          </div>
+
+          <footer class="user-actions">
+            <button class="btn btn-secondary" (click)="toggleRole(user)">
+              Rolle wechseln
+            </button>
+            <button class="btn btn-danger" (click)="removeUser(user.id)">
+              Löschen
+            </button>
+          </footer>
+        </article>
+      } @empty {
+        <div class="empty-state">
+          <p>Keine Benutzer vorhanden. Bitte fügen Sie einen neuen hinzu.</p>
+        </div>
+      }
+    </main>
+  }
+</div>
