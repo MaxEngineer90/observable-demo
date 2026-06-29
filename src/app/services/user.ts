@@ -26,7 +26,10 @@ export class UserService {
     const userWithId: User = { ...newUser, id: nextId };
 
     this.usersSubject$.next([...currentUsers, userWithId]);
-    return of(userWithId);
+    return of(userWithId).pipe(
+      delay(2000),
+      tap(() => console.log('Create User')),
+    );
   };
 
   updateUser = (updatedUser: User): Observable<User> => {
@@ -43,6 +46,9 @@ export class UserService {
     return of(true).pipe(
       delay(200),
       tap(() => {
+
+        console.log('Delete User');
+
         const currentUsers = this.usersSubject$.value;
         const filteredList = [...currentUsers].filter((user) => user.id !== id);
         this.usersSubject$.next(filteredList);

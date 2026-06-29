@@ -16,5 +16,17 @@ export const updateUserSuccess = createAction('[User/API] Update User Success', 
 
 // DELETE CRUD
 export const deleteUser = createAction('[User/API] Delete User', props<{ id: number }>());
-export const deleteUserSuccess = createAction('[User/API] Delete User Success', props<{ id: number }>());
+export const deleteUserSuccess = createAction(
+  '[User/API] Delete User Success',
+  props<{ id: number }>(),
+);
 
+export const deleteUserMergeMap = createAction(
+  '[User/Schulung] Delete User via MergeMap',
+  props<{ id: number }>(),
+);
+
+export const createUserExhaustMap = createAction(
+  '[User/Schulung] Create User via ExhaustMap',
+  props<{ user: Omit<User, 'id'> }>(),
+);

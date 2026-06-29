@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { catchError, map, concatMap, switchMap, mergeMap } from 'rxjs/operators';
+import { catchError, map, concatMap, switchMap, mergeMap, exhaustMap } from 'rxjs/operators';
 import { Observable, EMPTY, of } from 'rxjs';
 import * as UserActions from './user.actions';
 import { UserService } from '../services/user';
@@ -53,6 +53,28 @@ export class UserEffects {
       ofType(UserActions.deleteUser),
       concatMap(({ id }) =>
         this.userService.deleteUser(id).pipe(map(() => UserActions.deleteUserSuccess({ id }))),
+      ),
+    ),
+  );
+
+  deleteWithMergeMap$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(UserActions.deleteUserMergeMap),
+      mergeMap(({ id }) =>
+        this.userService.deleteUser(id).pipe(
+          map(() => UserActions.deleteUserSuccess({ id })),
+        ),
+      ),
+    ),
+  );
+
+  createUserWithExhaustMap$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(UserActions.createUserExhaustMap),
+      exhaustMap(({ user }) =>
+        this.userService.createUser(user).pipe(
+          map((newUser) => UserActions.createUserSuccess({ user: newUser })),
+        ),
       ),
     ),
   );

@@ -36,4 +36,14 @@ export class UserFacade {
   readonly deleteUserById = (id: number): void => {
     this.store.dispatch(UserActions.deleteUser({ id }));
   };
+
+  // MERGE MAP
+  readonly deleteUserViaMergeMap = (id: number): void => {
+    this.store.dispatch(UserActions.deleteUserMergeMap({ id }));
+  };
+
+  // EXHAUST MAP
+  readonly createUserViaExhaustMap = (user: Omit<User, 'id'>): void => {
+    this.store.dispatch(UserActions.createUserExhaustMap({ user }));
+  };
 }

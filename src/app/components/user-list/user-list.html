@@ -2,9 +2,23 @@
   <header class="header">
     <h1>User Management Dashboard</h1>
     <p>Classic NgRx Store mit Facade Pattern & Control Flow Syntax</p>
-    <button class="btn btn-primary" (click)="addUser()">
-      <span class="icon">+</span> User hinzufügen
-    </button>
+
+    <div class="rxjs-test-zone" style="background: #2c3e50; color: white; padding: 15px; margin: 15px 0; border-radius: 8px;">
+      <h3 style="margin-top: 0; color: #1abc9c;">🔬 RxJS Operatoren Stresstest</h3>
+      <p style="font-size: 13px; color: #bdc3c7;">Testen Sie das Verhalten live bei aktivem Netzwerk-Delay:</p>
+
+      <div style="display: flex; gap: 10px;">
+        <!-- Button für MergeMap -->
+        <button class="btn btn-primary" (click)="triggerMergeMapStressTest()">
+          1. MergeMap: 3 User gleichzeitig löschen
+        </button>
+
+        <!-- Button für ExhaustMap -->
+        <button class="btn btn-primary" (click)="triggerExhaustMapTest()">
+          2. ExhaustMap: Wild mehrfach klicken (User anlegen)
+        </button>
+      </div>
+    </div>
   </header>
 
 
